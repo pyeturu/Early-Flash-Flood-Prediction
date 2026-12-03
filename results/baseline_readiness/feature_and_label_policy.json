@@ -1,0 +1,124 @@
+{
+  "numeric_features": [
+    "rainfall_previous_day",
+    "rainfall_prior_3days",
+    "rainfall_prior_7days",
+    "rainfall_prior_30days",
+    "streamflow_previous_day",
+    "streamflow_change_previous_day",
+    "temperature_previous_day",
+    "snow_water_equivalent_previous_day",
+    "soil_moisture_layer1_previous_day",
+    "soil_moisture_layer2_previous_day",
+    "area_gages2",
+    "slope_mean",
+    "elev_mean",
+    "soil_porosity",
+    "soil_conductivity",
+    "clay_frac",
+    "sand_frac",
+    "frac_forest",
+    "season_sin",
+    "season_cos"
+  ],
+  "categorical_features": [
+    "basin"
+  ],
+  "feature_count_before_one_hot": 21,
+  "splits": {
+    "train": [
+      "2015-01-01",
+      "2020-12-31"
+    ],
+    "validation": [
+      "2021-01-01",
+      "2022-12-31"
+    ],
+    "test": [
+      "2023-01-01",
+      "2024-12-31"
+    ]
+  },
+  "prediction_timing": "Target on date D; predictors end on D-1; nominal local-standard midnight D.",
+  "availability_limit": "Retrospective sources; publication latency and operational availability not validated.",
+  "missing_values": "Complete predictor rows; regression also requires observed nonnegative target; never zero-fill.",
+  "discharge_quality": {
+    "excluded_codes": [
+      "BLWMIN",
+      "DISCONTINUED",
+      "EQUIP",
+      "GREATERTHAN",
+      "LESSTHAN",
+      "MAINT",
+      "TEST",
+      "UNAVAIL"
+    ],
+    "main_policy": "Exclude unavailable/censored/equipment-flagged Q from target and both lagged Q inputs. Retain other finite qualified/provisional values with metadata flags.",
+    "strict_sensitivity": "Require Approved and no codes except DRY/REVISED for both lag inputs; regression also requires strict target quality. Use strict_approved_quality_eligible as a metadata filter, never a predictor."
+  },
+  "classification_target": "First retained NOAA report start per basin/episode; merge multiple episodes on same basin/date.",
+  "background": "All complete days outside +/-7 days of ALL candidate intervals, buffers clipped to partitions overlapped by the original interval. Label 0 is weak, not verified non-flood.",
+  "sensitivity": "A separate +/-3-day eligibility and target is saved in the full classification row audit.",
+  "class_weight": "balanced is a starting experiment; probabilities are not calibrated flood probabilities.",
+  "regression_target": "target_streamflow_mm_day",
+  "classification_target_column": "target_reported_event_start",
+  "evaluation": {
+    "regression": [
+      "MAE",
+      "RMSE",
+      "per-basin errors",
+      "comparison to identical-row persistence"
+    ],
+    "classification": [
+      "precision",
+      "recall",
+      "average precision",
+      "false alarms per evaluated basin-year",
+      "episode-level detection"
+    ]
+  },
+  "threshold_policy": "Choose decision threshold using validation only and a stated false-alarm/miss tradeoff. Never assume 0.5 or the discharge 95th percentile is a flood threshold.",
+  "do_not_use_as_predictors": [
+    "date",
+    "streamflow",
+    "discharge_cfs",
+    "approval_status",
+    "qualifier",
+    "rainfall",
+    "temperature",
+    "snow_water_equivalent",
+    "soil_moisture_layer1",
+    "soil_moisture_layer2",
+    "weather_hours_present",
+    "tiny_negative_rain_hours_corrected",
+    "invalid_negative_rain_hours",
+    "weather_utc_offset_hours",
+    "tiny_negative_snow_hours_corrected",
+    "high_flow_threshold_mm_day",
+    "high_flow",
+    "matched_flash_report_count",
+    "report_status",
+    "historical_cohort_group",
+    "split",
+    "weather_source",
+    "discharge_source",
+    "initial_analysis_coverage_eligible",
+    "feature_end_date",
+    "issue_time_utc",
+    "target_quality_excluded",
+    "strict_target_quality_eligible",
+    "target_approval_status",
+    "target_qualifiers",
+    "previous_day_approval_status",
+    "previous_day_qualifiers",
+    "two_days_before_approval_status",
+    "two_days_before_qualifiers",
+    "predictor_quality_excluded",
+    "strict_predictor_quality_eligible"
+  ],
+  "review_holds": {
+    "608467": "Narrative centers on Watauga River and also mentions Boone; location-specific evidence for South Fork New basin needs map review.",
+    "691384": "County-wide damage-total narrative without a specific flooded watercourse or site; needs location review.",
+    "721080": "Narrative combines Trinity River, Bedias Creek, and several roads; East Fork San Jacinto attribution needs map review."
+  }
+}

@@ -1,0 +1,30 @@
+/.analysis_dependencies/
+/data/raw/basin_expansion/cache/
+/data/raw/recent_basins/cache/
+__pycache__/
+
+# Keep generated datasets and downloaded study inputs local.
+/data/raw/basin_expansion/
+/data/raw/recent_basins/
+/data/processed/baselines/
+/data/processed/camels_daily_flash_flood.csv
+/data/processed/recent_daily_flash_flood_cohort_2015_2024.csv
+
+# Keep reports, predictions and plots local; publish model configuration only.
+/results/basin_expansion/
+/results/recent_basins/
+/results/presentation_assets/
+/results/noaa_crosscheck/flash_flood_screening_audit.csv
+/results/baseline_readiness/*
+!/results/baseline_readiness/feature_and_label_policy.json
+/results/baseline_models/**/*
+!/results/baseline_models/discharge_regression/
+!/results/baseline_models/reported_flood_classification/
+!/results/baseline_models/discharge_regression/ridge_pipeline.joblib
+!/results/baseline_models/discharge_regression/settings.json
+!/results/baseline_models/reported_flood_classification/logistic_regression_pipeline.joblib
+!/results/baseline_models/reported_flood_classification/selection_before_test.json
+
+# Generated presentation files and private build material.
+/output/
+/tmp/
